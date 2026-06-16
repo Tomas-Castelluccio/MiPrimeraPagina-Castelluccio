@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title_head %}Listado de usuarios{% endblock title_head %}
+
+{% block h1_header %}Listado de usuarios{% endblock h1_header %}
+{% block contenido %}
+<section>
+<form action="{% url "usuarios:listado" %}" method="get">
+    {{formulario}}
+    <input type="submit" value="Buscar">
+</form>
+</section>
+<section>
+    {% if lista %}
+    <ul>
+        {% for usuario in lista %}
+        <li>{{ usuario }}
+            | <a href="{% url "usuarios:detalle" usuario.id %}">Detalle</a>
+            | <a href="{% url "usuarios:modificar" usuario.id %}">Modificar</a>
+            | <a href="{% url "usuarios:eliminar" usuario.id %}">Eliminar</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay usuarios registrados.</p>
+    {% endif %}
+</section>
+{% endblock contenido %}

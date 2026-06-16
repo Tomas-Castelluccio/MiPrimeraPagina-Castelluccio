@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\paginacastelluccio\manage.py", line 22, in <module>
+    main()
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\paginacastelluccio\manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\MiPrimeraPagina+Castelluccio\lib\site-packages\django\core\management\__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\MiPrimeraPagina+Castelluccio\lib\site-packages\django\core\management\__init__.py", line 416, in execute
+    django.setup()
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\MiPrimeraPagina+Castelluccio\lib\site-packages\django\__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\MiPrimeraPagina+Castelluccio\lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "C:\Users\Tomas\Documents\Curso Coderhouse\Introducción a Python\MiPrimeraPagina+Castelluccio\MiPrimeraPagina+Castelluccio\lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.9_3.9.3568.0_x64__qbz5n2kfra8p0\lib\importlib\__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 984, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'mensajes'

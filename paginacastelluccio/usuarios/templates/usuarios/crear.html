@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title_head %}Crear Usuario{% endblock title_head %}
+
+{% block h1_header %}Crear Usuario{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "usuarios:crear" %}" method="post">
+    {% csrf_token %}
+    {{formulario}}
+    <input type="submit" value="Crear">
+</form>
+{% endblock contenido %}

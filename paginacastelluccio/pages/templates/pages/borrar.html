@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title_head %}Borrar Página{% endblock title_head %}
+
+{% block h1_header %}Borrar Página{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "pages:borrar_page" page.id %}" method="post">
+    {% csrf_token %}
+    <p>¿Está seguro que desea borrar la página "{{page.titulo}}"?</p>
+    <input type="submit" value="Borrar">
+</form>
+{% endblock contenido %}

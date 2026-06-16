@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title_head %}Detalle de Página{% endblock title_head %}
+
+{% block h1_header %}Detalle de Página{% endblock h1_header %}
+{% block contenido %}
+<ul>
+    <li>Título: {{page.titulo}}</li>
+    <li>Contenido: {{page.contenido}}</li>
+    <li>Fecha de creación: {{page.fecha_creacion}}</li>
+    <li>Imagen:
+        {% if page.imagen %}
+            <img src="{{page.imagen.url}}" alt="Imagen de la página" height="200">
+        {% else %}
+            <p>No hay imagen disponible.</p>
+        {% endif %}
+    </li>
+</ul>
+{% endblock contenido %}

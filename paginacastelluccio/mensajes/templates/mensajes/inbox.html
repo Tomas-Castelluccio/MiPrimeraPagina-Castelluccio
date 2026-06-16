@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title_head %}Bandeja de entrada{% endblock title_head %}
+
+{% block h1_header %}Bandeja de entrada{% endblock h1_header %}
+
+{% block contenido %}
+<section>
+    <a href="{% url "mensajes:enviar" %}">Nuevo mensaje</a> | 
+    <a href="{% url "mensajes:enviados" %}">Enviados</a>
+</section>
+<section>
+    {% if mensajes %}
+    <ul>
+        {% for mensaje in mensajes %}
+        <li>
+            <strong>De:</strong> {{ mensaje.sender }} |
+            <strong>{{ mensaje.body|truncatewords:10 }}</strong>
+            {% if not mensaje.leido %}<strong> (NO LEÍDO)</strong>{% endif %}
+            | <small>{{ mensaje.timestamp|date:"d/m/Y H:i" }}</small>
+            | <a href="{% url "mensajes:detalle" mensaje.id %}">Ver</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay mensajes.</p>
+    {% endif %}
+</section>
+{% endblock contenido %}

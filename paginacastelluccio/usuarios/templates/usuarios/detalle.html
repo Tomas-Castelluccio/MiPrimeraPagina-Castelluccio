@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title_head %}Detalle del Usuario{% endblock title_head %}
+
+{% block h1_header %}Detalle del Usuario{% endblock h1_header %}
+{% block contenido %}
+<ul>
+    <li>Username: {{ usuario.username }}</li>
+    <li>Email: {{ usuario.email }}</li>
+    <li>Nombre: {{ usuario.first_name }}</li>
+    <li>Apellido: {{ usuario.last_name }}</li>
+    <li>Activo: {{ usuario.is_active }}</li>
+    <li>Staff: {{ usuario.is_staff }}</li>
+    <li>Fecha de creación: {{ usuario.date_joined }}</li>
+</ul>
+{% endblock contenido %}

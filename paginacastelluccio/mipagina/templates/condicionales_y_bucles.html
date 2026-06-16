@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+  
+{% block title_head %}Blog{% endblock title_head %}
+{% block h1_header %}Blog{% endblock h1_header %}
+{% block contenido %}
+
+
+    <ul>
+        {% for dato in datos %}
+            {% if dato|divisibleby:2 %}
+            <li style='color: blue'>
+            {% else %}
+            <li style='color: red'>
+            {% endif %}
+                {{ dato }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock contenido %}

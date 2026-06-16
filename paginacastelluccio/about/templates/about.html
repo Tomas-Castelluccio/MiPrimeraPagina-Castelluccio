@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title_head %}Acerca de{% endblock title_head %}
+
+{% block h1_header %}Acerca de mi{% endblock h1_header %}
+
+{% block contenido %}
+    <section class="my-4">
+        <h2 class="section-heading text-uppercase">Acerca de mí</h2>
+        <p>Mi nombre es Tomás Castelluccio, tengo 23 años y soy de Argentina.</p>
+        <p>Estoy aprendiendo Django y construyendo esta página como parte de mi proyecto.</p>
+        <p>Edad: 23 años</p>
+        <p>Fecha de nacimiento: 13 de marzo de 2003</p>
+        <p>Fecha y hora actuales: <strong>{{ fecha_hora|date:"d/m/Y H:i:s" }}</strong></p>
+    </section>
+
+    <section class="my-4">
+        <h3 class="section-subheading text-muted">Lo que me gusta hacer</h3>
+        <ul>
+            <li>Programar en Python y Django</li>
+            <li>Crear páginas web interactivas</li>
+            <li>Desarrollar proyectos prácticos</li>
+        </ul>
+    </section>
+{% endblock contenido %}

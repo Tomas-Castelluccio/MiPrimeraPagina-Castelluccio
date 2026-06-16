@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title_head %}Editar Perfil{% endblock title_head %} 
+
+{% block h1_header %}Editar Perfil{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "usuarios:editar_perfil" %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{formulario}}
+    <input type="submit" value="Guardar Cambios">
+</form>
+{% endblock contenido %}

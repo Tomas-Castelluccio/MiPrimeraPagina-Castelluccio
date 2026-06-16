@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title_head %}Listado de páginas{% endblock title_head %}
+
+{% block h1_header %}Listado de páginas{% endblock h1_header %}
+{% block contenido %}
+<section>
+    {% if user.is_authenticated %}
+    <a href="{% url "pages:crear_page" %}">Crear Página</a>
+    {% endif %}
+</section>
+
+<section>
+<form action="{% url "pages:pages" %}" method="get">
+    {{formulario}}
+    <input type="submit" value="Buscar">
+</form>
+</section>
+<section>
+    {% if pages %}
+    <ul>
+        {% for page in pages %}
+        <li>{{ page }}
+            | <a href="{% url "pages:detalle_page" page.id %}">Detalle</a>
+            | <a href="{% url "pages:modificar_page" page.id %}">Modificar</a>
+            | <a href="{% url "pages:borrar_page" page.id %}">Borrar</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay páginas registradas.</p>
+    {% endif %}
+</section>
+{% endblock contenido %}

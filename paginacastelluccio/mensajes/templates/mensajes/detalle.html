@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title_head %}Mensaje{% endblock title_head %}
+
+{% block h1_header %}Mensaje{% endblock h1_header %}
+
+{% block contenido %}
+<section>
+    <a href="{% url "mensajes:inbox" %}">Bandeja de entrada</a> | 
+    <a href="{% url "mensajes:enviados" %}">Enviados</a>
+</section>
+<section>
+    <ul>
+        <li><strong>De:</strong> {{ mensaje.sender }}</li>
+        <li><strong>Para:</strong> {{ mensaje.receiver }}</li>
+        <li><strong>Fecha:</strong> {{ mensaje.timestamp|date:"d/m/Y H:i" }}</li>
+        <li><strong>Leído:</strong> {{ mensaje.leido|yesno:"Sí,No" }}</li>
+    </ul>
+    <hr>
+    <p>{{ mensaje.body|linebreaks }}</p>
+</section>
+{% endblock contenido %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title_head %}Modificar Página{% endblock title_head %}
+
+{% block h1_header %}Modificar Página{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "pages:modificar_page" page.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form}}
+    <input type="submit" value="Modificar">
+</form>
+{% endblock contenido %}

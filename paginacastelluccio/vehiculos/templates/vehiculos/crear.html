@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title_head %}Crear Vehiculo{% endblock title_head %} 
+
+{% block h1_header %}Crear Vehiculo{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "vehiculos:crear" %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{formulario}}
+    <input type="submit" value="Crear">
+</form>
+{% endblock contenido %}

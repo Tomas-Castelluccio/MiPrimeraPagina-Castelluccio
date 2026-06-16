@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-light rounded mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Navegación</span>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url "vehiculos:inicio" %}">Vehículos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url "pages:pages" %}">Páginas</a></li>
+                {% if request.user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url "mensajes:inbox" %}">Mensajes</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url "usuarios:perfil" %}">Perfil</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url "about:about" %}">Acerca de</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url "usuarios:iniciar_sesion" %}">Iniciar Sesión</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+{% block title_head %}Inicio{% endblock title_head %}
+
+{% block h1_header %}Bienvenidos a mi página!{% endblock h1_header %}
+
+{% endblock contenido %}

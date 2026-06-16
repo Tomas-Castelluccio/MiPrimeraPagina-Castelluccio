@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title_head %}Modificar Usuario{% endblock title_head %}
+
+{% block h1_header %}Modificar Usuario{% endblock h1_header %}
+{% block contenido %}
+<form action="{% url "usuarios:modificar" usuario.id %}" method="post">
+    {% csrf_token %}
+    {{formulario}}
+    <input type="submit" value="Modificar">
+</form>
+{% endblock contenido %}

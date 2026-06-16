@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title_head %}Detalle del Vehículo{% endblock title_head %} 
+
+{% block h1_header %}Detalle del Vehículo{% endblock h1_header %}
+{% block contenido %}
+<ul>
+    <li>Marca: {{ auto.marca }}</li>
+    <li>Modelo: {{ auto.modelo }}</li>
+    <li>Fecha de Fabricación: {{ auto.fecha_fabricacion }}</li>
+    <li>Motor: {{ auto.motor }}</li>
+    <li>Potencia: {{ auto.potencia }} HP</li>
+    <li>Cilindrada: {{ auto.cilindrada }} cc</li>
+    <li>Tren de tracción: {{ auto.tren_traccion }}</li> 
+    <li>Imagen: 
+        {% if auto.imagen %}
+            <img src="{{auto.imagen.url}}" alt="Imagen del vehículo" height="200">
+        {% else %}
+            <p>No hay imagen disponible.</p>
+        {% endif %}
+    </li>
+</ul>
+{% endblock contenido %}
